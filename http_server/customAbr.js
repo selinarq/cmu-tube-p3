@@ -36,7 +36,7 @@ function CustomBitrateRule() {
         const mediaInfo = ruleCtx.getMediaInfo();
         
         // We limit the scope of this project to video streams
-        if (mediaInfo.type !== 'video') {
+        if (mediaInfo?.type !== 'video') {
             return SwitchRequest(context).create();
         }
 
@@ -61,24 +61,74 @@ function CustomBitrateRule() {
          * Above the upper reservoir -> highest bitrate (Upper reservoir: >25s)
          */
         const switchRequest = SwitchRequest(context).create();
-        const mediaInfo = rulesContext.getMediaInfo();
-        const abrController = rulesContext.getAbrController();
+        const abrController = ruleCtx.getAbrController();
         // list of available representations for the current media
         // note: sort this list
         const representations = abrController.getPossibleVoRepresentations(mediaInfo);
-
-        if (getCurrentBufferLevel(context) < 5) {
-            switchRequest.representation = representations[0]; // lowest bitrate
-            switchRequest.reason = 'Buffer below lower reservoir, switching to lowest bitrate';
-            console.log(`[customABR] ${switchRequest.reason}`);
+        if (representations.length === 0) {
             return switchRequest;
-        } else if (getCurrentBufferLevel(context) >= 5 && getCurrentBufferLevel(context) <= 25) {
-            // Ramp up bitrate with buffer level
-            const bufferLevel = getCurrentBufferLevel(context);
-            // var targetRepresentation = representations[]
         }
 
-        return SwitchRequest(context).create();
+        representations.sort((a, b) => a.bandwidth - b.bandwidth);
+
+        const bufferLevel = getCurrentBufferLevel(context);
+        if (bufferLevel < 5) {
+            switchRequest.representation = representations[0]; // lowest bitrate
+            switchRequest.reason = 'Buffer below lower reservoir, switching to lowest bitrate';
+        } else if (bufferLevel < 25) {
+            const min = representations[0].bandwidth;
+            const delta = representations[representations.length - 1].bandwidth - min;
+
+            const target = min + ((bufferLevel - 5) / 20) * delta;
+            const current = ruleCtx.getRepresentation();
+            const currentIndex = representations.findIndex(rep => rep.id === current?.id);
+
+            // Edge case
+            if (currentIndex === -1) {
+                return SwitchRequest(context).create();
+            }
+
+            // Scan downwards
+            if (target < current.bandwidth) {
+                switchRequest.representation = representations[0];
+
+                for (let i = currentIndex - 1; i >= 0; i--) {
+                    if (representations[i].bandwidth < target) {
+                        // Edge case
+                        if (i === currentIndex - 1) {
+                            return SwitchRequest(context).create();
+                        }
+
+                        switchRequest.representation = representations[i + 1];
+                        switchRequest.reason = 'Switching to lower bitrate';
+                        break;
+                    }
+                }
+            } 
+
+            // Scan upwards
+            else {
+                for (let i = currentIndex + 1; i < representations.length; i++) {
+                    if (representations[i].bandwidth > target) {
+                        // Edge case
+                        if (i === currentIndex + 1) {
+                            return SwitchRequest(context).create();
+                        }
+
+                        switchRequest.representation = representations[i - 1];
+                        switchRequest.reason = 'Switching to higher bitrate';
+                        break;
+                    }
+                }
+            }
+            
+        } else {
+            switchRequest.representation = representations[representations.length - 1];
+            switchRequest.reason = 'Buffer above highest reservoir, switching to highest bitrate';
+        }
+
+        console.log(`[customABR] ${switchRequest.reason}`);
+        return switchRequest;
     }
 
     /**

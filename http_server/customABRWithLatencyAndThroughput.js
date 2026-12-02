@@ -71,7 +71,11 @@ function CustomBitrateRule() {
 
         representations.sort((a, b) => a.bandwidth - b.bandwidth);
 
-        const bufferLevel = getCurrentBufferLevel(context);
+        const latency = (getLatency(ruleCtx) ?? 0) / 1000; 
+        const measuredBuffer = getCurrentBufferLevel(context);
+        const bufferLevel = Math.max(0, measuredBuffer - latency);
+
+        const current = ruleCtx.getRepresentation();
         if (bufferLevel < 5) {
             switchRequest.representation = representations[0]; // lowest bitrate
             switchRequest.reason = 'Buffer below lower reservoir, switching to lowest bitrate';
@@ -80,23 +84,23 @@ function CustomBitrateRule() {
             const delta = representations[representations.length - 1].bandwidth - min;
 
             const target = min + ((bufferLevel - 5) / 20) * delta;
-            const current = ruleCtx.getRepresentation();
             const currentIndex = representations.findIndex(rep => rep.id === current?.id);
 
             // Edge case
             if (currentIndex === -1) {
-                return SwitchRequest(context).create();
+                switchRequest.representation = current;
             }
 
             // Scan downwards
-            if (target < current.bandwidth) {
+            else if (target < current.bandwidth) {
                 switchRequest.representation = representations[0];
 
                 for (let i = currentIndex - 1; i >= 0; i--) {
                     if (representations[i].bandwidth < target) {
                         // Edge case
                         if (i === currentIndex - 1) {
-                            return SwitchRequest(context).create();
+                            switchRequest.representation = current;
+                            break;
                         }
 
                         switchRequest.representation = representations[i + 1];
@@ -112,7 +116,8 @@ function CustomBitrateRule() {
                     if (representations[i].bandwidth > target) {
                         // Edge case
                         if (i === currentIndex + 1) {
-                            return SwitchRequest(context).create();
+                            switchRequest.representation = current;
+                            break;
                         }
 
                         switchRequest.representation = representations[i - 1];
@@ -125,6 +130,31 @@ function CustomBitrateRule() {
         } else {
             switchRequest.representation = representations[representations.length - 1];
             switchRequest.reason = 'Buffer above highest reservoir, switching to highest bitrate';
+        }
+
+        // Throughput cap
+        const throughput = getThroughput(ruleCtx, true);
+        if (Number.isFinite(throughput) && throughput > 0) {
+            const bufferFraction = Math.max(0, Math.min(1, (bufferLevel - 5) / 10));
+            const headroom = 0.7 + 0.3 * bufferFraction;
+
+            const segmentSeconds = 2;
+            const transferBudget = Math.max(0, segmentSeconds - latency);
+            const sustainableBps = throughput * 1000 * headroom * (transferBudget / segmentSeconds);
+            const capBps = Math.min(switchRequest.representation.bandwidth, sustainableBps);
+
+            const newRepresentation = representations.findLast(rep => rep.bandwidth <= capBps) ?? representations[0];
+
+            const secondsBeforeArrival = (rep) => measuredBuffer - latency - (rep.bandwidth * 2) / (throughput * 1000);
+            const bufferBeforeArrival = secondsBeforeArrival(switchRequest.representation);
+            if (newRepresentation.bandwidth < switchRequest.representation.bandwidth) {
+                switchRequest.representation = newRepresentation;
+                switchRequest.reason = `Capped by throughput at ${newRepresentation.bandwidth}, expected buffer before arrival of ${bufferBeforeArrival}`;
+            }
+        }
+
+        if (switchRequest.representation.id === current?.id) {
+            return SwitchRequest(context).create();
         }
 
         console.log(`[customABR] ${switchRequest.reason}`);

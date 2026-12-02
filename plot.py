@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from statistics import mean
 
 def _get_file_names():
-    file_prefixes = ['baseline', 'throughput'] # , 'latency', 'both'
+    file_prefixes = ['baseline', 'throughput', 'latency', 'both']
     file_names = {}
 
     for f in file_prefixes:

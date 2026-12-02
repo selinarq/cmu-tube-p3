@@ -71,7 +71,9 @@ function CustomBitrateRule() {
 
         representations.sort((a, b) => a.bandwidth - b.bandwidth);
 
-        const bufferLevel = getCurrentBufferLevel(context);
+        const latency = (getLatency(ruleCtx) ?? 0) / 1000; 
+        const bufferLevel = Math.max(0, getCurrentBufferLevel(context) - latency);
+
         if (bufferLevel < 5) {
             switchRequest.representation = representations[0]; // lowest bitrate
             switchRequest.reason = 'Buffer below lower reservoir, switching to lowest bitrate';
@@ -126,7 +128,7 @@ function CustomBitrateRule() {
             switchRequest.representation = representations[representations.length - 1];
             switchRequest.reason = 'Buffer above highest reservoir, switching to highest bitrate';
         }
-
+        
         console.log(`[customABR] ${switchRequest.reason}`);
         return switchRequest;
     }

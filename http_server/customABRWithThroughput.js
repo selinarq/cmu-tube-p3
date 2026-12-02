@@ -67,6 +67,7 @@ function CustomBitrateRule() {
 
         // Buffer level interpolation
         const bufferLevel = getCurrentBufferLevel(context);
+        const current = ruleCtx.getRepresentation();
         if (bufferLevel < 5) {
             switchRequest.representation = representations[0]; // lowest bitrate
             switchRequest.reason = 'Buffer below lower reservoir, switching to lowest bitrate';
@@ -76,7 +77,6 @@ function CustomBitrateRule() {
 
             const target = min + ((bufferLevel - 5) / 20) * delta;
 
-            const current = ruleCtx.getRepresentation();
             const currentIndex = representations.findIndex(rep => rep.id === current?.id);
 
             // Edge case
@@ -89,11 +89,6 @@ function CustomBitrateRule() {
                 switchRequest.representation = representations[0];
                 for (let i = currentIndex - 1; i >= 0; i--) {
                     if (representations[i].bandwidth < target) {
-                        // Edge case
-                        if (i === currentIndex - 1) {
-                            return SwitchRequest(context).create();
-                        }
-
                         switchRequest.representation = representations[i + 1];
                         switchRequest.reason = 'Switching to lower bitrate';
                         break;
@@ -107,11 +102,6 @@ function CustomBitrateRule() {
                 for (let i = currentIndex + 1; i < representations.length; i++) {
                     if (representations[i].bandwidth > target ||
                         Math.abs(currentIndex - i) > maxJitter) {
-                        // Edge case
-                        if (i === currentIndex + 1) {
-                            return SwitchRequest(context).create();
-                        }
-
                         switchRequest.representation = representations[i - 1];
                         switchRequest.reason = 'Switching to higher bitrate';
                         break;
@@ -126,15 +116,20 @@ function CustomBitrateRule() {
 
         // Throughput cap
         const throughput = getThroughput(ruleCtx, true);
-        if (throughput != null) {
-            const cap = Math.min(switchRequest.representation.bandwidth, 1000 * throughput);
+        if (Number.isFinite(throughput) && throughput > 0) {
+            const bufferFraction = Math.max(0, Math.min(1, (bufferLevel - 5) / 10));
+            const headroom = 0.7 + 0.3 * bufferFraction;
+            const capBps = Math.min(switchRequest.representation.bandwidth, throughput * 1000 * headroom);
 
-            const newRepresentation = representations.findLast(rep => rep.bandwidth <= cap * 1000) ?? representations[0];
-            if (newRepresentation.bandwidth != switchRequest.representation.bandwidth &&
-                bufferLevel < 25) {
+            const newRepresentation = representations.findLast(rep => rep.bandwidth <= capBps) ?? representations[0];
+            if (newRepresentation.bandwidth < switchRequest.representation.bandwidth) {
                 switchRequest.representation = newRepresentation;
                 switchRequest.reason = `Capped by throughput at ${newRepresentation.bandwidth}`;
             }
+        }
+
+        if (switchRequest.representation.id === current?.id) {
+            return SwitchRequest(context).create();
         }
 
         console.log(`[customABR] ${switchRequest.reason}`);

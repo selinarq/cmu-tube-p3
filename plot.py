@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from statistics import mean
 
 def _get_file_names():
-    file_prefixes = ['baseline', 'throughput', 'latency', 'both']
+    file_prefixes = ['baseline', 'throughput'] # , 'latency', 'both'
     file_names = {}
 
     for f in file_prefixes:
@@ -14,7 +14,7 @@ def _get_file_names():
 
 def _get_files():
     files = _get_file_names()
-    results = {}
+    results = dict()
     qoe_metrics = ("QoE_TikTok", "QoE_Netflix", "QoE_Zoom")
 
     results_dir = os.path.dirname(os.path.abspath(__file__))
@@ -23,10 +23,9 @@ def _get_files():
         with open(path, encoding="utf-8") as f:
             tests = json.load(f)["testResults"]
 
-        results[file_name] = {
-            mean(result[metric] for result in tests.values())
-            for metric in qoe_metrics
-        }
+        results[file_name] = dict()
+        for metric in qoe_metrics:
+            results[file_name][metric] = mean(result[metric] for result in tests.values())
 
     return results
 

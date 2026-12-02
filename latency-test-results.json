@@ -1,0 +1,749 @@
+{
+  "timestamp": "2026-12-02T20:02:39.916Z",
+  "testResults": {
+    "unrestricted": {
+      "network": "unrestricted",
+      "QoE_TikTok": 137.99395000000018,
+      "QoE_Netflix": 585.1142,
+      "QoE_Zoom": 58.09116000000006,
+      "metrics": {
+        "averageBitrate_bps": 3061719,
+        "numRebuffers": 1,
+        "numQualitySwitches": 11,
+        "timeToFirstFrame_ms": 459.19999999998254,
+        "duration_s": 60.0168,
+        "stallTime_s": 0,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 724.6000000000058
+          },
+          {
+            "bitrate": 221600,
+            "timestamp": 6569.5
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 8695.299999999988
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 10556.5
+          },
+          {
+            "bitrate": 1244778,
+            "timestamp": 12678.799999999988
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 14542.100000000006
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 16662
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 18525.5
+          },
+          {
+            "bitrate": 3078587,
+            "timestamp": 20647.199999999983
+          },
+          {
+            "bitrate": 3526922,
+            "timestamp": 22508.79999999999
+          },
+          {
+            "bitrate": 3840360,
+            "timestamp": 24631.199999999983
+          },
+          {
+            "bitrate": 4219897,
+            "timestamp": 26494.600000000006
+          }
+        ]
+      }
+    },
+    "6mbit-50ms-jitter": {
+      "network": "6mbit-50ms-jitter",
+      "QoE_TikTok": 105.35889999999968,
+      "QoE_Netflix": 469.86255000000006,
+      "QoE_Zoom": 23.756019999999936,
+      "metrics": {
+        "averageBitrate_bps": 2523358,
+        "numRebuffers": 1,
+        "numQualitySwitches": 12,
+        "timeToFirstFrame_ms": 614.1000000000349,
+        "duration_s": 59.6332,
+        "stallTime_s": 0.3667999999999978,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 885.2999999999884
+          },
+          {
+            "bitrate": 178351,
+            "timestamp": 6991.100000000035
+          },
+          {
+            "bitrate": 522286,
+            "timestamp": 8849
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 10975.400000000023
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 12833
+          },
+          {
+            "bitrate": 1244778,
+            "timestamp": 14959.799999999988
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 16817.900000000023
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 20801.79999999999
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 22927.70000000001
+          },
+          {
+            "bitrate": 3078587,
+            "timestamp": 28770.400000000023
+          },
+          {
+            "bitrate": 3526922,
+            "timestamp": 34879.79999999999
+          },
+          {
+            "bitrate": 3840360,
+            "timestamp": 42851.29999999999
+          },
+          {
+            "bitrate": 4219897,
+            "timestamp": 54801.90000000002
+          }
+        ]
+      }
+    },
+    "500kbit-100ms-1min": {
+      "network": "500kbit-100ms-1min",
+      "QoE_TikTok": -14.421400000000379,
+      "QoE_Netflix": 29.870099999999937,
+      "QoE_Zoom": -67.45372000000016,
+      "metrics": {
+        "averageBitrate_bps": 352052,
+        "numRebuffers": 1,
+        "numQualitySwitches": 10,
+        "timeToFirstFrame_ms": 1206.600000000035,
+        "duration_s": 59.0042,
+        "stallTime_s": 0.9958000000000027,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 1726.100000000035
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 9694.100000000035
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 15804.200000000012
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 21913.100000000035
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 27756.5
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 31744.79999999999
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 39710.29999999999
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 45819.600000000035
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 53788.5
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 57776.40000000002
+          },
+          {
+            "bitrate": 522286,
+            "timestamp": 59896.90000000002
+          }
+        ]
+      }
+    },
+    "10mbit-100ms-1min": {
+      "network": "10mbit-100ms-1min",
+      "QoE_TikTok": 104.18295000000036,
+      "QoE_Netflix": 484.86760000000004,
+      "QoE_Zoom": 20.933560000000114,
+      "metrics": {
+        "averageBitrate_bps": 2620819,
+        "numRebuffers": 1,
+        "numQualitySwitches": 12,
+        "timeToFirstFrame_ms": 930.3999999999651,
+        "duration_s": 59.3446,
+        "stallTime_s": 0.6554000000000002,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 1191.2999999999884
+          },
+          {
+            "bitrate": 131087,
+            "timestamp": 7300.299999999988
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 9425.399999999965
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 11282.799999999988
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 13408.899999999965
+          },
+          {
+            "bitrate": 1244778,
+            "timestamp": 15266.699999999953
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 17392
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 21377.399999999965
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 25362.79999999999
+          },
+          {
+            "bitrate": 3078587,
+            "timestamp": 29345.399999999965
+          },
+          {
+            "bitrate": 3526922,
+            "timestamp": 33330.19999999995
+          },
+          {
+            "bitrate": 3840360,
+            "timestamp": 37313.79999999999
+          },
+          {
+            "bitrate": 4219897,
+            "timestamp": 41303.19999999995
+          }
+        ]
+      }
+    },
+    "500kbit-then-unrestricted": {
+      "network": "500kbit-then-unrestricted",
+      "QoE_TikTok": 27.462550000000135,
+      "QoE_Netflix": 196.44105000000005,
+      "QoE_Zoom": -56.82605999999991,
+      "metrics": {
+        "averageBitrate_bps": 1233671,
+        "numRebuffers": 1,
+        "numQualitySwitches": 15,
+        "timeToFirstFrame_ms": 1192.2999999999884,
+        "duration_s": 59.0202,
+        "stallTime_s": 0.9797999999999973,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 1722.5999999999767
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 9689.099999999977
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 15798.099999999977
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 21642.29999999999
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 27752.599999999977
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 31737.70000000001
+          },
+          {
+            "bitrate": 522286,
+            "timestamp": 35724.20000000001
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 37848
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 39706.29999999999
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 41829.70000000001
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 45814.99999999994
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 47675.399999999965
+          },
+          {
+            "bitrate": 3078587,
+            "timestamp": 51660.899999999965
+          },
+          {
+            "bitrate": 3526922,
+            "timestamp": 53783.70000000001
+          },
+          {
+            "bitrate": 3840360,
+            "timestamp": 55641.600000000035
+          },
+          {
+            "bitrate": 4219897,
+            "timestamp": 57769.100000000035
+          }
+        ]
+      }
+    },
+    "56kbit-100ms-1min": {
+      "network": "56kbit-100ms-1min",
+      "QoE_TikTok": -75.06239999999934,
+      "QoE_Netflix": -52.58150000000001,
+      "QoE_Zoom": -90.12631999999985,
+      "metrics": {
+        "averageBitrate_bps": 45652,
+        "numRebuffers": 1,
+        "numQualitySwitches": 0,
+        "timeToFirstFrame_ms": 3572.79999999993,
+        "duration_s": 56.3383,
+        "stallTime_s": 3.6617000000000033,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 5969.29999999993
+          }
+        ]
+      }
+    },
+    "oscillate-1mbit-start": {
+      "network": "oscillate-1mbit-start",
+      "QoE_TikTok": 37.11410000000019,
+      "QoE_Netflix": 243.1473499999999,
+      "QoE_Zoom": -44.09581999999999,
+      "metrics": {
+        "averageBitrate_bps": 1468462,
+        "numRebuffers": 2,
+        "numQualitySwitches": 13,
+        "timeToFirstFrame_ms": 1046.0999999999767,
+        "duration_s": 59.0652,
+        "stallTime_s": 0.9348000000000027,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 1573.1999999999534
+          },
+          {
+            "bitrate": 89283,
+            "timestamp": 7414.099999999977
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 9540.900000000023
+          },
+          {
+            "bitrate": 522286,
+            "timestamp": 11397.699999999953
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 15421
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 17616.5
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 19741.400000000023
+          },
+          {
+            "bitrate": 1244778,
+            "timestamp": 21602
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 23725.599999999977
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 27711.699999999953
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 33553.80000000005
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 37537.40000000002
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 47633.90000000002
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 51620
+          }
+        ]
+      }
+    },
+    "oscillate-5mbit-start": {
+      "network": "oscillate-5mbit-start",
+      "QoE_TikTok": 45.589000000000695,
+      "QoE_Netflix": 250.51810000000006,
+      "QoE_Zoom": -30.80819999999982,
+      "metrics": {
+        "averageBitrate_bps": 1460380,
+        "numRebuffers": 1,
+        "numQualitySwitches": 13,
+        "timeToFirstFrame_ms": 919.7999999999302,
+        "duration_s": 59.3268,
+        "stallTime_s": 0.6732000000000014,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 1172.8999999999069
+          },
+          {
+            "bitrate": 89283,
+            "timestamp": 7283.29999999993
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 9412.399999999907
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 11266.699999999953
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 13391.599999999977
+          },
+          {
+            "bitrate": 1244778,
+            "timestamp": 15262.5
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 19236.399999999907
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 23219.099999999977
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 27203.699999999953
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 39426.5
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 41286
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 49251.69999999995
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 57219.59999999998
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 59344.89999999991
+          }
+        ]
+      }
+    },
+    "4mbit-then-200kbit": {
+      "network": "4mbit-then-200kbit",
+      "QoE_TikTok": -13.050999999999966,
+      "QoE_Netflix": 17.00750000000005,
+      "QoE_Zoom": -118.97219999999993,
+      "metrics": {
+        "averageBitrate_bps": 382820,
+        "numRebuffers": 1,
+        "numQualitySwitches": 22,
+        "timeToFirstFrame_ms": 947,
+        "duration_s": 59.3278,
+        "stallTime_s": 0.6721999999999966,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 1208
+          },
+          {
+            "bitrate": 131087,
+            "timestamp": 7318
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 9442.5
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 11302.199999999953
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 13426.599999999977
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 15285.199999999953
+          },
+          {
+            "bitrate": 1244778,
+            "timestamp": 17411.199999999953
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 19270.199999999953
+          },
+          {
+            "bitrate": 45652,
+            "timestamp": 25380.099999999977
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 31222.400000000023
+          },
+          {
+            "bitrate": 45652,
+            "timestamp": 33351.69999999995
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 37332.40000000002
+          },
+          {
+            "bitrate": 45652,
+            "timestamp": 39458.69999999995
+          },
+          {
+            "bitrate": 131087,
+            "timestamp": 41316.79999999993
+          },
+          {
+            "bitrate": 221600,
+            "timestamp": 43442.29999999993
+          },
+          {
+            "bitrate": 45652,
+            "timestamp": 45303.90000000002
+          },
+          {
+            "bitrate": 262537,
+            "timestamp": 47431.19999999995
+          },
+          {
+            "bitrate": 45652,
+            "timestamp": 49286.29999999993
+          },
+          {
+            "bitrate": 262537,
+            "timestamp": 51413.19999999995
+          },
+          {
+            "bitrate": 45652,
+            "timestamp": 53273.29999999993
+          },
+          {
+            "bitrate": 262537,
+            "timestamp": 55396.40000000002
+          },
+          {
+            "bitrate": 45652,
+            "timestamp": 57254.79999999993
+          },
+          {
+            "bitrate": 262537,
+            "timestamp": 59380.19999999995
+          }
+        ]
+      }
+    },
+    "3mbit-100ms-1min": {
+      "network": "3mbit-100ms-1min",
+      "QoE_TikTok": 51.26695000000046,
+      "QoE_Netflix": 292.22845,
+      "QoE_Zoom": -12.46973999999988,
+      "metrics": {
+        "averageBitrate_bps": 1659559,
+        "numRebuffers": 2,
+        "numQualitySwitches": 9,
+        "timeToFirstFrame_ms": 974.6999999999534,
+        "duration_s": 59.2536,
+        "stallTime_s": 0.7464000000000013,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 1495.6999999999534
+          },
+          {
+            "bitrate": 131087,
+            "timestamp": 7338.699999999953
+          },
+          {
+            "bitrate": 396126,
+            "timestamp": 9467.300000000047
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 11322.900000000023
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 13448.099999999977
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 15308.099999999977
+          },
+          {
+            "bitrate": 1244778,
+            "timestamp": 17437.900000000023
+          },
+          {
+            "bitrate": 1546902,
+            "timestamp": 21419.699999999953
+          },
+          {
+            "bitrate": 2133691,
+            "timestamp": 27262.900000000023
+          },
+          {
+            "bitrate": 2484135,
+            "timestamp": 43465.40000000002
+          }
+        ]
+      }
+    },
+    "jernbanetorget-ljabru-tram": {
+      "network": "jernbanetorget-ljabru-tram",
+      "QoE_TikTok": -75.06740000000067,
+      "QoE_Netflix": -52.48894999999999,
+      "QoE_Zoom": -90.01902000000014,
+      "metrics": {
+        "averageBitrate_bps": 45652,
+        "numRebuffers": 1,
+        "numQualitySwitches": 0,
+        "timeToFirstFrame_ms": 3579.70000000007,
+        "duration_s": 56.3447,
+        "stallTime_s": 3.655299999999997,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 5971.400000000023
+          }
+        ]
+      }
+    },
+    "snaroya-smestad-car": {
+      "network": "snaroya-smestad-car",
+      "QoE_TikTok": 8.174649999999318,
+      "QoE_Netflix": 109.11699999999998,
+      "QoE_Zoom": -43.441880000000175,
+      "metrics": {
+        "averageBitrate_bps": 724293,
+        "numRebuffers": 1,
+        "numQualitySwitches": 9,
+        "timeToFirstFrame_ms": 1039.2000000000698,
+        "duration_s": 59.1852,
+        "stallTime_s": 0.8147999999999982,
+        "bitrateHistory": [
+          {
+            "bitrate": 45652,
+            "timestamp": 1559.5
+          },
+          {
+            "bitrate": 131087,
+            "timestamp": 7401.20000000007
+          },
+          {
+            "bitrate": 334349,
+            "timestamp": 9526
+          },
+          {
+            "bitrate": 522286,
+            "timestamp": 11388.70000000007
+          },
+          {
+            "bitrate": 595491,
+            "timestamp": 13515.600000000093
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 19622.100000000093
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 23606.400000000023
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 33432.20000000007
+          },
+          {
+            "bitrate": 1032682,
+            "timestamp": 49369.90000000002
+          },
+          {
+            "bitrate": 791182,
+            "timestamp": 57607.10000000009
+          }
+        ]
+      }
+    }
+  }
+}
